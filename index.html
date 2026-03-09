@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>开你个头｜微信 H5 吹牛开牌挑战</title>
+    <meta name="description" content="看穿群友吹牛还是被反杀？20 秒一局的轻量吹牛开牌挑战。" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-card panel glow">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">微信 H5 / 魔性短局 / 高分炫耀</p>
+            <h1>开你个头</h1>
+            <p class="subtitle">看穿群友吹牛，还是被对面一句“你开啊”直接反杀。</p>
+          </div>
+          <div class="score-box">
+            <span>最高连胜</span>
+            <strong id="bestStreak">0</strong>
+          </div>
+        </div>
+
+        <div class="meta-strip">
+          <div class="meta-pill"><span>🎲</span> 20 秒学会</div>
+          <div class="meta-pill"><span>🔥</span> 一局 30~60 秒</div>
+          <div class="meta-pill"><span>😏</span> 特别适合群聊互晒</div>
+        </div>
+      </section>
+
+      <section class="panel status-panel">
+        <div class="timer-wrap">
+          <div class="timer-label">本局倒计时</div>
+          <div class="timer-row">
+            <strong id="timeLeft">45</strong>
+            <span>秒</span>
+          </div>
+          <div class="timer-bar"><div id="timerFill"></div></div>
+        </div>
+
+        <div class="status-grid">
+          <div class="status-item">
+            <span>连胜</span>
+            <strong id="streakValue">0</strong>
+          </div>
+          <div class="status-item">
+            <span>总回合</span>
+            <strong id="roundValue">0</strong>
+          </div>
+          <div class="status-item">
+            <span>翻车值</span>
+            <strong id="panicValue">0 / 3</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="section-title-row">
+          <h2>牌桌情报</h2>
+          <button id="helpBtn" class="ghost-btn" type="button">玩法说明</button>
+        </div>
+
+        <div class="players" id="playersRow"></div>
+
+        <div class="claim-card" id="claimCard">
+          <div class="claim-label">当前吹牛</div>
+          <div class="claim-main"><span id="claimCount">3</span> 个 <span id="claimFace">🎯</span></div>
+          <p id="claimSpeaker">对家阿强拍着桌子说：这把稳得很。</p>
+        </div>
+
+        <div class="you-card">
+          <div>
+            <div class="claim-label">你的暗骰</div>
+            <h3>你只看得到自己的 5 颗</h3>
+          </div>
+          <div class="dice-row" id="playerDice"></div>
+        </div>
+
+        <div class="action-grid">
+          <button id="raiseBtn" class="action-btn primary" type="button">继续加码</button>
+          <button id="callBtn" class="action-btn danger" type="button">当场开他</button>
+        </div>
+
+        <div class="hint-box" id="hintBox">先看自己手里有多少，再赌对面是不是在嘴硬。</div>
+      </section>
+
+      <section class="panel log-panel">
+        <div class="section-title-row">
+          <h2>翻车实录</h2>
+          <button id="copyBtn" class="ghost-btn" type="button">复制战绩文案</button>
+        </div>
+        <div id="feed" class="feed"></div>
+      </section>
+    </main>
+
+    <div class="overlay hidden" id="resultOverlay">
+      <div class="result-card panel glow">
+        <p class="eyebrow" id="resultEyebrow">本局结束</p>
+        <h2 id="resultTitle">你被嘴硬哥反杀了</h2>
+        <p id="resultDesc" class="result-desc"></p>
+        <div class="result-stats">
+          <div><span>最终连胜</span><strong id="resultStreak">0</strong></div>
+          <div><span>打到第几回合</span><strong id="resultRound">0</strong></div>
+          <div><span>称号</span><strong id="resultRank">青铜开牌侠</strong></div>
+        </div>
+        <div class="result-actions">
+          <button id="restartBtn" class="action-btn primary" type="button">再开一把</button>
+          <button id="shareBtn" class="action-btn secondary" type="button">复制分享文案</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="helpOverlay">
+      <div class="help-card panel">
+        <div class="section-title-row">
+          <h2>怎么玩</h2>
+          <button id="closeHelpBtn" class="ghost-btn" type="button">关闭</button>
+        </div>
+        <ol>
+          <li>每回合 4 人各摇 5 颗骰子，你只能看到自己的。</li>
+          <li>桌上会出现一个“至少有 X 个某图案”的吹牛声明。</li>
+          <li><strong>继续加码</strong>：把数量或点数再往上抬，赌后面有人更虚。</li>
+          <li><strong>当场开他</strong>：直接验牌。若全桌真实数量达不到当前声明，对方翻车；否则你翻车。</li>
+          <li>一局 45 秒，翻车 3 次或时间归零就结算。比的是你敢开、也开得准。</li>
+        </ol>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
